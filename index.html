@@ -2374,6 +2374,17 @@
       background: var(--accent-sage-deep);
     }
 
+    #sfxToggleBtn {
+      border-color: rgba(191, 131, 119, 0.32);
+      color: var(--accent-rose-deep);
+      background: rgba(191, 131, 119, 0.1);
+    }
+
+    #sfxToggleBtn.is-playing {
+      color: #fffdf9;
+      background: var(--accent-rose-deep);
+    }
+
     .prop-shelf {
       display: flex;
       flex-wrap: wrap;
@@ -4835,6 +4846,7 @@
           <button class="pill" type="button" data-sound="cafe">咖啡馆</button>
         </div>
         <button class="sound-toggle" id="soundToggleBtn" type="button">播放雨声</button>
+        <button class="sound-toggle is-playing" id="sfxToggleBtn" type="button" aria-pressed="true">卡牌音效：开</button>
         <div class="prop-shelf" id="propShelf" aria-label="已解锁桌面小物"></div>
       </div>
     </section>
@@ -5083,6 +5095,18 @@
       rain: "雨声",
       quiet: "安静",
       cafe: "咖啡馆"
+    };
+
+    const SFX_STORAGE_KEY = "tarot_sfx_enabled_v1";
+    const SFX_SOURCES = {
+      shuffle: "./assets/sounds/shuffle.mp3",
+      draw: "./assets/sounds/draw.mp3",
+      flip: "./assets/sounds/flip.mp3"
+    };
+    const SFX_MIX = {
+      shuffle: { gain: 0.68, rate: [0.97, 1.03] },
+      draw: { gain: 0.62, rate: [0.94, 1.06] },
+      flip: { gain: 0.66, rate: [0.93, 1.08] }
     };
 
     const MODE_NAMES = {
@@ -5374,6 +5398,7 @@
       lampControls: document.getElementById("lampControls"),
       soundControls: document.getElementById("soundControls"),
       soundToggleBtn: document.getElementById("soundToggleBtn"),
+      sfxToggleBtn: document.getElementById("sfxToggleBtn"),
       propShelf: document.getElementById("propShelf"),
       journalPanel: document.getElementById("journalPanel"),
       journalCount: document.getElementById("journalCount"),
@@ -5406,6 +5431,13 @@
     let ambientSource = null;
     let ambientGain = null;
     let isAmbientPlaying = false;
+    let sfxEnabled = loadSfxEnabled();
+    let sfxUnlocked = false;
+    let sfxContext = null;
+    let sfxRawBuffers = {};
+    let sfxBuffers = {};
+    let sfxPreloadPromise = null;
+    let sfxDecodePromise = null;
     let roundSerial = 0;
     let lastJournaledRound = -1;
     let storyHits = 0;
@@ -6382,6 +6414,7 @@
         targetCount
       };
       elements.deckShell.classList.add("is-hidden");
+      playSfx("shuffle");
       initRound({ animate: false });
     }
 
@@ -6417,12 +6450,14 @@
       continuousState.animatingCard = record;
       isDealing = true;
       setShuffleControls();
+      playSfx("draw");
       renderContinuousBoard();
       await waitMs(prefersReducedMotion() ? 0 : 140);
       const card3d = elements.spreadArea.querySelector(
         ".continuous-current-card .card-3d"
       );
       card3d?.classList.add("flipped");
+      playSfx("flip");
       await waitMs(prefersReducedMotion() ? 0 : 680);
       record.revealed = true;
       continuousState.animatingCard = null;
@@ -6765,6 +6800,7 @@
         question: elements.destinyQuestionInput.value.trim()
       };
       elements.deckShell.classList.add("is-hidden");
+      playSfx("shuffle");
       initRound({ animate: false });
     }
 
@@ -6783,6 +6819,7 @@
       destinyState.flippingIndex = slotIndex;
       isDealing = true;
       setShuffleControls();
+      playSfx("flip");
       const card3d = elements.spreadArea.querySelector(
         `.destiny-slot[data-slot-index="${slotIndex}"] .card-3d`
       );
@@ -7022,6 +7059,130 @@
       }
     }
 
+    function loadSfxEnabled() {
+      try {
+        return window.localStorage.getItem(SFX_STORAGE_KEY) !== "0";
+      } catch {
+        return true;
+      }
+    }
+
+    function saveSfxEnabled() {
+      try {
+        window.localStorage.setItem(SFX_STORAGE_KEY, sfxEnabled ? "1" : "0");
+      } catch {
+        // 存储不可用时只影响下次打开页面是否记住开关。
+      }
+    }
+
+    function preloadSfx() {
+      if (sfxPreloadPromise) return sfxPreloadPromise;
+      sfxPreloadPromise = Promise.all(
+        Object.entries(SFX_SOURCES).map(async ([name, url]) => {
+          if (sfxRawBuffers[name]) return;
+          try {
+            const response = await fetch(url, { cache: "force-cache" });
+            if (!response.ok) return;
+            sfxRawBuffers[name] = await response.arrayBuffer();
+          } catch {
+            // 音频载入失败时静默跳过，不影响牌局功能。
+          }
+        })
+      );
+      return sfxPreloadPromise;
+    }
+
+    function ensureSfxContext() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!sfxContext) {
+        try {
+          sfxContext = new AudioContextClass();
+        } catch {
+          return null;
+        }
+      }
+      return sfxContext;
+    }
+
+    function decodeSfxBuffers(ctx) {
+      return preloadSfx().then(() =>
+        Promise.all(
+          Object.entries(sfxRawBuffers).map(async ([name, data]) => {
+            if (sfxBuffers[name]) return;
+            try {
+              sfxBuffers[name] = await ctx.decodeAudioData(data.slice(0));
+            } catch {
+              // 某个音效解码失败时保留其余音效。
+            }
+          })
+        )
+      );
+    }
+
+    function unlockSfx() {
+      if (!sfxEnabled) return;
+      const ctx = ensureSfxContext();
+      if (!ctx) return;
+      sfxUnlocked = true;
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+      if (!sfxDecodePromise || Object.keys(sfxBuffers).length === 0) {
+        sfxDecodePromise = decodeSfxBuffers(ctx);
+      }
+    }
+
+    function playSfx(name, { gain = 1, rate = null } = {}) {
+      if (!sfxEnabled || !sfxUnlocked || !SFX_SOURCES[name]) return;
+      const ctx = ensureSfxContext();
+      if (!ctx) return;
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
+      const mix = SFX_MIX[name];
+      const start = () => {
+        const buffer = sfxBuffers[name];
+        if (!buffer) return;
+        try {
+          const source = ctx.createBufferSource();
+          source.buffer = buffer;
+          const [minRate, maxRate] = mix.rate;
+          source.playbackRate.value = rate ?? minRate + Math.random() * (maxRate - minRate);
+          const gainNode = ctx.createGain();
+          gainNode.gain.value = mix.gain * gain;
+          let tail = gainNode;
+          if (typeof ctx.createStereoPanner === "function") {
+            const panner = ctx.createStereoPanner();
+            panner.pan.value = Math.random() * 0.5 - 0.25;
+            gainNode.connect(panner);
+            tail = panner;
+          }
+          source.connect(gainNode);
+          tail.connect(ctx.destination);
+          source.start();
+        } catch {
+          // 播放被浏览器拦截时保持静默。
+        }
+      };
+      if (sfxBuffers[name]) {
+        start();
+        return;
+      }
+      if (!sfxDecodePromise) {
+        sfxDecodePromise = decodeSfxBuffers(ctx);
+      }
+      sfxDecodePromise.then(start).catch(() => {});
+    }
+
+    function syncSfxToggle() {
+      const button = elements.sfxToggleBtn;
+      if (!button) return;
+      button.classList.toggle("is-playing", sfxEnabled);
+      button.setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
+      button.textContent = sfxEnabled ? "卡牌音效：开" : "卡牌音效：关";
+    }
+
     function stopAmbientSound() {
       if (ambientSource) {
         try {
@@ -7126,6 +7287,7 @@
       });
       elements.propShelf.replaceChildren(fragment);
       syncSoundToggle();
+      syncSfxToggle();
     }
 
     function setDeskLamp(mode) {
@@ -7575,6 +7737,7 @@
     }
 
     function playShuffleAnimation() {
+      playSfx("shuffle");
       isShuffling = true;
       setShuffleControls(true);
       elements.deckTray.classList.remove("is-shuffling");
@@ -7713,6 +7876,7 @@
       isDealing = true;
       setShuffleControls();
       updateDeckMeta();
+      playSfx("draw");
 
       const reducedMotion = prefersReducedMotion();
       const slot = elements.spreadArea.querySelectorAll(".slot")[slotIndex];
@@ -7804,6 +7968,7 @@
         if (revealAfterLanding) {
           await waitMs(reducedMotion ? 0 : 100);
           card.revealed = true;
+          playSfx("flip");
           renderSpread();
           await waitMs(reducedMotion ? 0 : 330);
         }
@@ -7979,6 +8144,7 @@
         }
       });
       if (revealedExisting) {
+        playSfx("flip");
         renderSpread();
         updateReading();
       }
@@ -8016,6 +8182,7 @@
       const slot = drawnSlots[slotIndex];
       if (!slot || !slot.card) return;
       slot.card.revealed = !slot.card.revealed;
+      playSfx("flip");
       renderSpread();
       updateReading();
     }
@@ -8726,6 +8893,20 @@
       syncSoundToggle();
     });
 
+    elements.sfxToggleBtn?.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      saveSfxEnabled();
+      if (sfxEnabled) {
+        unlockSfx();
+        playSfx("flip");
+      }
+      syncSfxToggle();
+    });
+
+    ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
+      window.addEventListener(eventName, unlockSfx, { capture: true, passive: true });
+    });
+
     elements.aiConfigOpenBtn.addEventListener("click", openAiConfigModal);
     elements.aiConfigQuickBtn.addEventListener("click", openAiConfigModal);
     elements.aiConfigBackdrop.addEventListener("click", closeAiConfigModal);
@@ -9022,6 +9203,7 @@
       }
     }
 
+    preloadSfx();
     syncDeskUI();
     syncAiConfigUI();
     renderJournal();
