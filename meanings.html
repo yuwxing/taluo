@@ -767,9 +767,359 @@
         animation-duration: 0.01ms !important;
       }
     }
+
+    /* ===== 手风琴折叠：大阿尔卡纳 / 小阿尔卡纳规律 ===== */
+    .m-toggle-all {
+      margin-left: auto;
+      padding: 6px 14px;
+      border: 1px solid rgba(120, 105, 200, 0.35);
+      border-radius: 999px;
+      color: #5b49b5;
+      background: rgba(255, 255, 255, 0.72);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .m-toggle-all:hover {
+      border-color: rgba(120, 105, 200, 0.55);
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .m-major-card {
+      display: block;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .m-major-card:hover {
+      transform: none;
+    }
+
+    .m-major-card[open] {
+      grid-column: 1 / -1;
+      border-color: rgba(201, 161, 95, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 22px rgba(60, 38, 98, 0.1);
+    }
+
+    .m-major-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .m-major-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .m-num-badge {
+      display: grid;
+      flex: none;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(120, 105, 200, 0.28);
+      border-radius: 12px;
+      color: #4a2f7d;
+      background: rgba(142, 128, 222, 0.14);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .m-major-title {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .m-major-title strong {
+      color: var(--ink-main);
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .m-major-title small {
+      max-width: 100%;
+      margin-top: 2px;
+      overflow: hidden;
+      color: #9b8fb0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .m-major-preview {
+      min-width: 0;
+      margin-left: auto;
+      overflow: hidden;
+      color: #7b6f94;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .m-major-chevron,
+    .m-fold-chevron {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      margin-left: 4px;
+      border-right: 2px solid #a98f5b;
+      border-bottom: 2px solid #a98f5b;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 180ms ease;
+    }
+
+    .m-major-preview + .m-major-chevron {
+      margin-left: 0;
+    }
+
+    .m-major-card[open] .m-major-chevron,
+    .m-fold[open] .m-fold-chevron {
+      transform: rotate(225deg) translateY(-2px);
+    }
+
+    .m-major-detail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 14px;
+      padding: 14px 0 16px;
+      border-top: 1px dashed rgba(203, 166, 108, 0.35);
+      animation: mFoldIn 200ms ease both;
+    }
+
+    .m-major-detail .m-major-media {
+      flex: 0 0 92px;
+      align-self: center;
+    }
+
+    .m-major-detail .m-major-media img {
+      display: block;
+      width: 92px;
+      height: 160px;
+      object-fit: cover;
+      border: 1px solid rgba(190, 155, 95, 0.65);
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(40, 24, 70, 0.24);
+    }
+
+    .m-major-detail .m-major-body {
+      display: flex;
+      min-width: 0;
+      flex: 1;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .m-major-detail .m-kw {
+      font-size: 0.9rem;
+    }
+
+    @keyframes mFoldIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .m-fold-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .m-fold {
+      overflow: hidden;
+      border: 1px solid rgba(203, 166, 108, 0.42);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.52);
+      scroll-margin-top: 82px;
+      transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+
+    .m-fold[open] {
+      border-color: rgba(201, 161, 95, 0.75);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 22px rgba(60, 38, 98, 0.08);
+    }
+
+    .m-fold-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .m-fold-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .m-fold-index {
+      display: grid;
+      flex: none;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(120, 105, 200, 0.24);
+      border-radius: 10px;
+      color: #5b49b5;
+      background: rgba(142, 128, 222, 0.12);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .m-fold-heading {
+      display: flex;
+      min-width: 0;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .m-fold-heading strong {
+      color: var(--ink-main);
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .m-fold-heading small {
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+    }
+
+    .m-fold-chevron {
+      margin-left: 0;
+    }
+
+    .m-fold-body {
+      margin: 0 16px;
+      padding: 14px 0 16px;
+      border-top: 1px dashed rgba(203, 166, 108, 0.35);
+      animation: mFoldIn 200ms ease both;
+    }
+
+    .m-fold-body .m-examples {
+      margin-top: 0;
+    }
+
+    .m-fold-body .m-rules-grid {
+      margin-top: 0;
+    }
+
+    @media (max-width: 720px) {
+      .m-major-preview {
+        display: none;
+      }
+
+      .m-major-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .m-major-chevron {
+        margin-left: auto;
+      }
+
+      .m-fold-summary {
+        padding: 12px 13px;
+        gap: 10px;
+      }
+
+      .m-fold-body {
+        margin: 0 12px;
+        padding: 12px 0 14px;
+      }
+
+      .m-section-head {
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .m-toggle-all {
+        padding: 5px 11px;
+        font-size: 0.75rem;
+      }
+
+      .m-major-summary {
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
+      .m-num-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+      }
+
+      .m-major-title strong {
+        font-size: 0.98rem;
+      }
+
+      .m-major-detail {
+        gap: 12px;
+        margin: 0 12px;
+        padding: 12px 0 14px;
+      }
+
+      .m-major-detail .m-major-media {
+        flex-basis: 68px;
+      }
+
+      .m-major-detail .m-major-media img {
+        width: 68px;
+        height: 118px;
+        border-radius: 8px;
+      }
+
+      .m-major-detail .m-kw {
+        gap: 6px;
+        font-size: 0.8rem;
+      }
+
+      .m-fold-heading strong {
+        font-size: 0.98rem;
+      }
+
+      .m-fold-heading small {
+        font-size: 0.72rem;
+      }
+    }
+
   </style>
 </head>
-<body>
+<body id="top">
   <header class="m-topbar">
     <div class="m-topbar-inner">
       <a class="m-brand" href="./index.html">
@@ -791,10 +1141,9 @@
   <section class="m-hero">
     <span class="m-eyebrow">✦ 牌面解读 · 关键词速查 ✦</span>
     <h1>塔罗牌<em>基础牌义</em></h1>
-    <p>先从最基础的牌义讲起。正位 / 逆位用「/」分开，先记住关键词，再放回牌阵里结合位置理解。</p>
+    <p>先从最基础的牌义讲起。正位 / 逆位用「/」分开，点开每张牌查看关键词，再放回牌阵里结合位置理解。</p>
     <div class="m-hero-chips">
       <a href="#major">22 张大阿尔卡纳</a>
-      <a href="#minor">小阿尔卡纳的规律</a>
       <a href="#suits">四个花色</a>
       <a href="#numbers">数字含义</a>
       <a href="#court">宫廷牌</a>
@@ -807,273 +1156,472 @@
       <div class="m-section-head">
         <h2 id="majorTitle">大阿尔卡纳（22张）</h2>
         <span class="m-count">正位 / 逆位</span>
+        <button class="m-toggle-all" id="majorToggleAll" type="button" aria-expanded="false">展开全部</button>
       </div>
-      <p class="m-lead">大牌代表人生的重大主题与转折。先看关键词建立第一印象，逆位不等于“坏”，它常常只是一个提醒。</p>
+      <p class="m-lead">大牌代表人生的重大主题与转折。点击任意一张牌展开牌图与正逆位关键词；逆位不等于“坏”，它常常只是一个提醒。</p>
 
-      <div class="m-major-grid">
-        <article class="m-major-card" id="major-0">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/00-The-Fool.webp" alt="愚者牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">0</span>
+      <div class="m-major-grid" id="majorList">
+        <details class="m-major-card" id="major-0">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">0</span>
+            <span class="m-major-title">
+              <strong>愚者</strong>
+              <small>The Fool</small>
+            </span>
+            <span class="m-major-preview">正位 · 新开始、自由、冒险</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/00-The-Fool.webp" alt="愚者牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>新开始、自由、冒险</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>鲁莽、犹豫不前</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>愚者<small>The Fool</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>新开始、自由、冒险</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>鲁莽、犹豫不前</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-1">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/01-The-Magician.webp" alt="魔术师牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">1</span>
+        <details class="m-major-card" id="major-1">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">1</span>
+            <span class="m-major-title">
+              <strong>魔术师</strong>
+              <small>The Magician</small>
+            </span>
+            <span class="m-major-preview">正位 · 创造力、行动力、资源齐备</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/01-The-Magician.webp" alt="魔术师牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>创造力、行动力、资源齐备</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>欺骗、能力没发挥</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>魔术师<small>The Magician</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>创造力、行动力、资源齐备</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>欺骗、能力没发挥</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-2">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/02-The-High-Priestess.webp" alt="女祭司牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">2</span>
+        <details class="m-major-card" id="major-2">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">2</span>
+            <span class="m-major-title">
+              <strong>女祭司</strong>
+              <small>The High Priestess</small>
+            </span>
+            <span class="m-major-preview">正位 · 直觉、内在智慧、未揭晓的秘密</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/02-The-High-Priestess.webp" alt="女祭司牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>直觉、内在智慧、未揭晓的秘密</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>忽视直觉、隐瞒</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>女祭司<small>The High Priestess</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>直觉、内在智慧、未揭晓的秘密</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>忽视直觉、隐瞒</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-3">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/03-The-Empress.webp" alt="皇后牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">3</span>
+        <details class="m-major-card" id="major-3">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">3</span>
+            <span class="m-major-title">
+              <strong>皇后</strong>
+              <small>The Empress</small>
+            </span>
+            <span class="m-major-preview">正位 · 丰盛、滋养、感性</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/03-The-Empress.webp" alt="皇后牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>丰盛、滋养、感性</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>过度付出、依赖</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>皇后<small>The Empress</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>丰盛、滋养、感性</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>过度付出、依赖</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-4">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/04-The-Emperor.webp" alt="皇帝牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">4</span>
+        <details class="m-major-card" id="major-4">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">4</span>
+            <span class="m-major-title">
+              <strong>皇帝</strong>
+              <small>The Emperor</small>
+            </span>
+            <span class="m-major-preview">正位 · 秩序、权威、稳定</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/04-The-Emperor.webp" alt="皇帝牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>秩序、权威、稳定</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>专制、僵化</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>皇帝<small>The Emperor</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>秩序、权威、稳定</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>专制、僵化</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-5">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/05-The-Hierophant.webp" alt="教皇牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">5</span>
+        <details class="m-major-card" id="major-5">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">5</span>
+            <span class="m-major-title">
+              <strong>教皇</strong>
+              <small>The Hierophant</small>
+            </span>
+            <span class="m-major-preview">正位 · 传统、指引、共同信念</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/05-The-Hierophant.webp" alt="教皇牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>传统、指引、共同信念</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>打破常规、盲从</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>教皇<small>The Hierophant</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>传统、指引、共同信念</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>打破常规、盲从</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-6">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/06-The-Lovers.webp" alt="恋人牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">6</span>
+        <details class="m-major-card" id="major-6">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">6</span>
+            <span class="m-major-title">
+              <strong>恋人</strong>
+              <small>The Lovers</small>
+            </span>
+            <span class="m-major-preview">正位 · 爱、选择、价值观契合</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/06-The-Lovers.webp" alt="恋人牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>爱、选择、价值观契合</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失衡、选错</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>恋人<small>The Lovers</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>爱、选择、价值观契合</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失衡、选错</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-7">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/07-The-Chariot.webp" alt="战车牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">7</span>
+        <details class="m-major-card" id="major-7">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">7</span>
+            <span class="m-major-title">
+              <strong>战车</strong>
+              <small>The Chariot</small>
+            </span>
+            <span class="m-major-preview">正位 · 意志、掌控、胜利</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/07-The-Chariot.webp" alt="战车牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>意志、掌控、胜利</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失控、方向不明</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>战车<small>The Chariot</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>意志、掌控、胜利</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失控、方向不明</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-8">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/08-Strength.webp" alt="力量牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">8</span>
+        <details class="m-major-card" id="major-8">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">8</span>
+            <span class="m-major-title">
+              <strong>力量</strong>
+              <small>Strength</small>
+            </span>
+            <span class="m-major-preview">正位 · 勇气、温柔的坚韧</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/08-Strength.webp" alt="力量牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>勇气、温柔的坚韧</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>自我怀疑、压抑</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>力量<small>Strength</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>勇气、温柔的坚韧</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>自我怀疑、压抑</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-9">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/09-The-Hermit.webp" alt="隐者牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">9</span>
+        <details class="m-major-card" id="major-9">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">9</span>
+            <span class="m-major-title">
+              <strong>隐者</strong>
+              <small>The Hermit</small>
+            </span>
+            <span class="m-major-preview">正位 · 独处、内省、寻找答案</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/09-The-Hermit.webp" alt="隐者牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>独处、内省、寻找答案</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>孤立、逃避</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>隐者<small>The Hermit</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>独处、内省、寻找答案</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>孤立、逃避</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-10">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/10-Wheel-of-Fortune.webp" alt="命运之轮牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">10</span>
+        <details class="m-major-card" id="major-10">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">10</span>
+            <span class="m-major-title">
+              <strong>命运之轮</strong>
+              <small>Wheel of Fortune</small>
+            </span>
+            <span class="m-major-preview">正位 · 转折、周期、机遇</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/10-Wheel-of-Fortune.webp" alt="命运之轮牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>转折、周期、机遇</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>停滞、抗拒变化</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>命运之轮<small>Wheel of Fortune</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>转折、周期、机遇</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>停滞、抗拒变化</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-11">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/11-Justice.webp" alt="正义牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">11</span>
+        <details class="m-major-card" id="major-11">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">11</span>
+            <span class="m-major-title">
+              <strong>正义</strong>
+              <small>Justice</small>
+            </span>
+            <span class="m-major-preview">正位 · 公平、因果、真相</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/11-Justice.webp" alt="正义牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>公平、因果、真相</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>不公、逃避责任</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>正义<small>Justice</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>公平、因果、真相</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>不公、逃避责任</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-12">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/12-The-Hanged-Man.webp" alt="倒吊人牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">12</span>
+        <details class="m-major-card" id="major-12">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">12</span>
+            <span class="m-major-title">
+              <strong>倒吊人</strong>
+              <small>The Hanged Man</small>
+            </span>
+            <span class="m-major-preview">正位 · 暂停、换角度、必要的牺牲</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/12-The-Hanged-Man.webp" alt="倒吊人牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>暂停、换角度、必要的牺牲</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>拖延、无谓牺牲</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>倒吊人<small>The Hanged Man</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>暂停、换角度、必要的牺牲</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>拖延、无谓牺牲</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-13">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/13-Death.webp" alt="死神牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">13</span>
+        <details class="m-major-card" id="major-13">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">13</span>
+            <span class="m-major-title">
+              <strong>死神</strong>
+              <small>Death</small>
+            </span>
+            <span class="m-major-preview">正位 · 结束、转化、重生</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/13-Death.webp" alt="死神牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>结束、转化、重生</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>抗拒结束、停滞</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>死神<small>Death</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>结束、转化、重生</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>抗拒结束、停滞</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-14">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/14-Temperance.webp" alt="节制牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">14</span>
+        <details class="m-major-card" id="major-14">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">14</span>
+            <span class="m-major-title">
+              <strong>节制</strong>
+              <small>Temperance</small>
+            </span>
+            <span class="m-major-preview">正位 · 平衡、调和、耐心</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/14-Temperance.webp" alt="节制牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>平衡、调和、耐心</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失衡、过度</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>节制<small>Temperance</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>平衡、调和、耐心</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失衡、过度</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-15">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/15-The-Devil.webp" alt="恶魔牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">15</span>
+        <details class="m-major-card" id="major-15">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">15</span>
+            <span class="m-major-title">
+              <strong>恶魔</strong>
+              <small>The Devil</small>
+            </span>
+            <span class="m-major-preview">正位 · 束缚、欲望、依赖</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/15-The-Devil.webp" alt="恶魔牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>束缚、欲望、依赖</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>挣脱、觉醒</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>恶魔<small>The Devil</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>束缚、欲望、依赖</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>挣脱、觉醒</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-16">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/16-The-Tower.webp" alt="高塔牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">16</span>
+        <details class="m-major-card" id="major-16">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">16</span>
+            <span class="m-major-title">
+              <strong>高塔</strong>
+              <small>The Tower</small>
+            </span>
+            <span class="m-major-preview">正位 · 突变、崩塌、真相冲击</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/16-The-Tower.webp" alt="高塔牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>突变、崩塌、真相冲击</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>拖延崩塌、余波</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>高塔<small>The Tower</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>突变、崩塌、真相冲击</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>拖延崩塌、余波</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-17">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/17-The-Star.webp" alt="星星牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">17</span>
+        <details class="m-major-card" id="major-17">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">17</span>
+            <span class="m-major-title">
+              <strong>星星</strong>
+              <small>The Star</small>
+            </span>
+            <span class="m-major-preview">正位 · 希望、治愈、灵感</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/17-The-Star.webp" alt="星星牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>希望、治愈、灵感</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失望、信心不足</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>星星<small>The Star</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>希望、治愈、灵感</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>失望、信心不足</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-18">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/18-The-Moon.webp" alt="月亮牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">18</span>
+        <details class="m-major-card" id="major-18">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">18</span>
+            <span class="m-major-title">
+              <strong>月亮</strong>
+              <small>The Moon</small>
+            </span>
+            <span class="m-major-preview">正位 · 不安、幻象、潜意识</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/18-The-Moon.webp" alt="月亮牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>不安、幻象、潜意识</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>迷雾散去、恐惧缓解</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>月亮<small>The Moon</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>不安、幻象、潜意识</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>迷雾散去、恐惧缓解</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-19">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/19-The-Sun.webp" alt="太阳牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">19</span>
+        <details class="m-major-card" id="major-19">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">19</span>
+            <span class="m-major-title">
+              <strong>太阳</strong>
+              <small>The Sun</small>
+            </span>
+            <span class="m-major-preview">正位 · 快乐、成功、活力</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/19-The-Sun.webp" alt="太阳牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>快乐、成功、活力</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>过度乐观、喜悦延迟</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>太阳<small>The Sun</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>快乐、成功、活力</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>过度乐观、喜悦延迟</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-20">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/20-Judgement.webp" alt="审判牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">20</span>
+        <details class="m-major-card" id="major-20">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">20</span>
+            <span class="m-major-title">
+              <strong>审判</strong>
+              <small>Judgement</small>
+            </span>
+            <span class="m-major-preview">正位 · 觉醒、召唤、重新评估</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/20-Judgement.webp" alt="审判牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>觉醒、召唤、重新评估</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>自我批判、拒绝反省</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>审判<small>Judgement</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>觉醒、召唤、重新评估</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>自我批判、拒绝反省</p></div>
-          </div>
-        </article>
+        </details>
 
-        <article class="m-major-card" id="major-21">
-          <div class="m-major-media">
-            <img src="./assets/cards/thumbs/21-The-World.webp" alt="世界牌面" width="78" height="136" loading="lazy" decoding="async" />
-            <span class="m-num">21</span>
+        <details class="m-major-card" id="major-21">
+          <summary class="m-major-summary">
+            <span class="m-num-badge">21</span>
+            <span class="m-major-title">
+              <strong>世界</strong>
+              <small>The World</small>
+            </span>
+            <span class="m-major-preview">正位 · 圆满、完成、整合</span>
+            <span class="m-major-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-major-detail">
+            <div class="m-major-media">
+              <img src="./assets/cards/thumbs/21-The-World.webp" alt="世界牌面" width="92" height="160" loading="lazy" decoding="async" />
+            </div>
+            <div class="m-major-body">
+              <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>圆满、完成、整合</p></div>
+              <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>未完成、差最后一步</p></div>
+            </div>
           </div>
-          <div class="m-major-body">
-            <h3>世界<small>The World</small></h3>
-            <div class="m-kw m-kw-up"><span class="m-kw-label">正位</span><p>圆满、完成、整合</p></div>
-            <div class="m-kw m-kw-rev"><span class="m-kw-label">逆位</span><p>未完成、差最后一步</p></div>
-          </div>
-        </article>
+        </details>
       </div>
     </section>
 
@@ -1081,80 +1629,123 @@
       <div class="m-section-head">
         <h2 id="minorTitle">小阿尔卡纳（56张）的规律</h2>
         <span class="m-count">花色 + 数字</span>
+        <button class="m-toggle-all" id="minorToggleAll" type="button" aria-expanded="false">展开全部</button>
       </div>
-      <p class="m-lead"><strong>先看花色，再看数字，记住规律就不用死背 56 张。</strong></p>
+      <p class="m-lead"><strong>先看花色，再看数字，记住规律就不用死背 56 张。</strong>点击下方分组展开查看。</p>
 
-      <div class="m-suits" id="suits">
-        <article class="m-suit" data-suit="wands">
-          <div class="m-suit-head">
-            <h3>权杖</h3>
-            <span class="m-elem">火</span>
+      <div class="m-fold-list">
+        <details class="m-fold" id="suits">
+          <summary class="m-fold-summary">
+            <span class="m-fold-index">01</span>
+            <span class="m-fold-heading">
+              <strong>花色含义</strong>
+              <small>权杖（火）· 圣杯（水）· 宝剑（风）· 星币（土）</small>
+            </span>
+            <span class="m-fold-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-fold-body">
+            <div class="m-suits">
+              <article class="m-suit" data-suit="wands">
+                <div class="m-suit-head">
+                  <h3>权杖</h3>
+                  <span class="m-elem">火</span>
+                </div>
+                <p>行动、热情、事业、创造</p>
+              </article>
+              <article class="m-suit" data-suit="cups">
+                <div class="m-suit-head">
+                  <h3>圣杯</h3>
+                  <span class="m-elem">水</span>
+                </div>
+                <p>情感、关系、直觉</p>
+              </article>
+              <article class="m-suit" data-suit="swords">
+                <div class="m-suit-head">
+                  <h3>宝剑</h3>
+                  <span class="m-elem">风</span>
+                </div>
+                <p>思维、沟通、冲突、真相</p>
+              </article>
+              <article class="m-suit" data-suit="pentacles">
+                <div class="m-suit-head">
+                  <h3>星币</h3>
+                  <span class="m-elem">土</span>
+                </div>
+                <p>金钱、工作、身体、物质</p>
+              </article>
+            </div>
           </div>
-          <p>行动、热情、事业、创造</p>
-        </article>
-        <article class="m-suit" data-suit="cups">
-          <div class="m-suit-head">
-            <h3>圣杯</h3>
-            <span class="m-elem">水</span>
-          </div>
-          <p>情感、关系、直觉</p>
-        </article>
-        <article class="m-suit" data-suit="swords">
-          <div class="m-suit-head">
-            <h3>宝剑</h3>
-            <span class="m-elem">风</span>
-          </div>
-          <p>思维、沟通、冲突、真相</p>
-        </article>
-        <article class="m-suit" data-suit="pentacles">
-          <div class="m-suit-head">
-            <h3>星币</h3>
-            <span class="m-elem">土</span>
-          </div>
-          <p>金钱、工作、身体、物质</p>
-        </article>
-      </div>
+        </details>
 
-      <div class="m-rules-grid">
-        <section class="m-rule-box" id="numbers" aria-labelledby="numbersTitle">
-          <h3 id="numbersTitle">数字含义（各花色通用）</h3>
-          <div class="m-steps">
-            <div class="m-step"><span class="m-step-key">王牌</span><span>新的开始、种子</span></div>
-            <div class="m-step"><span class="m-step-key">2 - 3</span><span>选择与合作、初步成长</span></div>
-            <div class="m-step"><span class="m-step-key">4 - 6</span><span>稳定、波动、过渡与调整</span></div>
-            <div class="m-step"><span class="m-step-key">7 - 9</span><span>考验、坚持、接近终点</span></div>
-            <div class="m-step"><span class="m-step-key">10</span><span>圆满或过度，一个周期结束</span></div>
+        <details class="m-fold" id="numbers">
+          <summary class="m-fold-summary">
+            <span class="m-fold-index">02</span>
+            <span class="m-fold-heading">
+              <strong>数字含义（各花色通用）</strong>
+              <small>王牌 → 10，每个数字代表一个阶段</small>
+            </span>
+            <span class="m-fold-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-fold-body">
+            <div class="m-steps">
+              <div class="m-step"><span class="m-step-key">王牌</span><span>新的开始、种子</span></div>
+              <div class="m-step"><span class="m-step-key">2 - 3</span><span>选择与合作、初步成长</span></div>
+              <div class="m-step"><span class="m-step-key">4 - 6</span><span>稳定、波动、过渡与调整</span></div>
+              <div class="m-step"><span class="m-step-key">7 - 9</span><span>考验、坚持、接近终点</span></div>
+              <div class="m-step"><span class="m-step-key">10</span><span>圆满或过度，一个周期结束</span></div>
+            </div>
           </div>
-        </section>
+        </details>
 
-        <section class="m-rule-box" id="court" aria-labelledby="courtTitle">
-          <h3 id="courtTitle">宫廷牌（每个花色 4 张）</h3>
-          <div class="m-courts">
-            <div class="m-court"><strong>侍从</strong>：消息、学习、新手</div>
-            <div class="m-court"><strong>骑士</strong>：行动、追求、有点极端</div>
-            <div class="m-court"><strong>王后</strong>：内化、滋养、成熟的感受</div>
-            <div class="m-court"><strong>国王</strong>：掌控、权威、成熟的外化</div>
+        <details class="m-fold" id="court">
+          <summary class="m-fold-summary">
+            <span class="m-fold-index">03</span>
+            <span class="m-fold-heading">
+              <strong>宫廷牌（每个花色 4 张）</strong>
+              <small>侍从 · 骑士 · 王后 · 国王</small>
+            </span>
+            <span class="m-fold-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-fold-body">
+            <div class="m-courts">
+              <div class="m-court"><strong>侍从</strong>：消息、学习、新手</div>
+              <div class="m-court"><strong>骑士</strong>：行动、追求、有点极端</div>
+              <div class="m-court"><strong>王后</strong>：内化、滋养、成熟的感受</div>
+              <div class="m-court"><strong>国王</strong>：掌控、权威、成熟的外化</div>
+            </div>
           </div>
-        </section>
-      </div>
+        </details>
 
-      <div class="m-examples" id="examples">
-        <article class="m-example">
-          <img src="./assets/cards/thumbs/38-Cups-Three.webp" alt="圣杯三牌面" width="62" height="108" loading="lazy" decoding="async" />
-          <div>
-            <h3>举例：圣杯 3</h3>
-            <span class="m-formula">情感（圣杯）+ 合作与成长（3）</span>
-            <p>→ 朋友聚会、感情中的喜悦。</p>
+        <details class="m-fold" id="examples">
+          <summary class="m-fold-summary">
+            <span class="m-fold-index">04</span>
+            <span class="m-fold-heading">
+              <strong>拆解举例</strong>
+              <small>把花色和数字公式套进真实牌面</small>
+            </span>
+            <span class="m-fold-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="m-fold-body">
+            <div class="m-examples">
+              <article class="m-example">
+                <img src="./assets/cards/thumbs/38-Cups-Three.webp" alt="圣杯三牌面" width="62" height="108" loading="lazy" decoding="async" />
+                <div>
+                  <h3>举例：圣杯 3</h3>
+                  <span class="m-formula">情感（圣杯）+ 合作与成长（3）</span>
+                  <p>→ 朋友聚会、感情中的喜悦。</p>
+                </div>
+              </article>
+              <article class="m-example">
+                <img src="./assets/cards/thumbs/52-Swords-Three.webp" alt="宝剑三牌面" width="62" height="108" loading="lazy" decoding="async" />
+                <div>
+                  <h3>举例：宝剑 3</h3>
+                  <span class="m-formula">思维冲突（宝剑）+ 初步成长的阵痛（3）</span>
+                  <p>→ 心碎、痛苦的真相。</p>
+                </div>
+              </article>
+            </div>
           </div>
-        </article>
-        <article class="m-example">
-          <img src="./assets/cards/thumbs/52-Swords-Three.webp" alt="宝剑三牌面" width="62" height="108" loading="lazy" decoding="async" />
-          <div>
-            <h3>举例：宝剑 3</h3>
-            <span class="m-formula">思维冲突（宝剑）+ 初步成长的阵痛（3）</span>
-            <p>→ 心碎、痛苦的真相。</p>
-          </div>
-        </article>
+        </details>
       </div>
 
       <div class="m-next">
@@ -1168,7 +1759,62 @@
   </main>
 
   <footer class="m-footer">
-    <p>牌只是桌上的小纸条，陪你换个角度，不替你做决定。 · <a href="./index.html">午后发呆塔罗</a></p>
+    <p>牌只是桌上的小纸条，陪你换个角度，不替你做决定。 · <a href="./index.html">午后发呆塔罗</a> · <a href="#top">回到顶部 ↑</a></p>
   </footer>
+
+  <script>
+    (function () {
+      const majorCards = Array.from(document.querySelectorAll('#major details.m-major-card'));
+      const majorBtn = document.getElementById('majorToggleAll');
+      const minorFolds = Array.from(document.querySelectorAll('#minor details.m-fold'));
+      const minorBtn = document.getElementById('minorToggleAll');
+
+      function syncButtons() {
+        const anyMajorOpen = majorCards.some((item) => item.open);
+        const anyMinorOpen = minorFolds.some((item) => item.open);
+        majorBtn.textContent = anyMajorOpen ? '收起全部' : '展开全部';
+        majorBtn.setAttribute('aria-expanded', anyMajorOpen ? 'true' : 'false');
+        minorBtn.textContent = anyMinorOpen ? '收起全部' : '展开全部';
+        minorBtn.setAttribute('aria-expanded', anyMinorOpen ? 'true' : 'false');
+      }
+
+      majorBtn.addEventListener('click', () => {
+        const anyOpen = majorCards.some((item) => item.open);
+        majorCards.forEach((item) => {
+          item.open = !anyOpen;
+        });
+        syncButtons();
+      });
+
+      minorBtn.addEventListener('click', () => {
+        const anyOpen = minorFolds.some((item) => item.open);
+        minorFolds.forEach((item) => {
+          item.open = !anyOpen;
+        });
+        syncButtons();
+      });
+
+      document.addEventListener('toggle', syncButtons, true);
+      syncButtons();
+
+      function openHashTarget() {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        const fold = target.closest('details');
+        if (fold && !fold.open) fold.open = true;
+        const needsScroll = target.tagName === 'DETAILS' || Boolean(fold);
+        if (needsScroll) {
+          window.requestAnimationFrame(() => {
+            target.scrollIntoView({ block: 'start' });
+          });
+        }
+      }
+
+      window.addEventListener('hashchange', openHashTarget);
+      openHashTarget();
+    })();
+  </script>
 </body>
 </html>

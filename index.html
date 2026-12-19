@@ -4456,6 +4456,118 @@
       }
     }
 
+    /* ===== 折叠面板：桌边氛围 / 连续翻牌故事步骤 ===== */
+    .desk-fold {
+      flex: 1 0 100%;
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .desk-fold-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 3px 0;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .desk-fold-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .desk-fold-summary::before {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid var(--accent-sage-deep);
+      content: "";
+      transition: transform 160ms ease;
+    }
+
+    .desk-fold[open] .desk-fold-summary::before {
+      transform: rotate(90deg);
+    }
+
+    .desk-fold-hint {
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 400;
+      opacity: 0.78;
+    }
+
+    .desk-fold .desk-panel {
+      padding-top: 11px;
+      border-top: 0;
+    }
+
+    details.story-step {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .story-step > summary.story-step-top {
+      padding: 11px 13px;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .story-step > summary.story-step-top::-webkit-details-marker {
+      display: none;
+    }
+
+    .story-step > summary.story-step-top::after {
+      margin-left: auto;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      line-height: 1;
+      content: "▾";
+      transition: transform 160ms ease;
+    }
+
+    .story-step[open] > summary.story-step-top::after {
+      transform: rotate(180deg);
+    }
+
+    .story-step-body {
+      display: grid;
+      gap: 6px;
+      padding: 0 13px 12px;
+    }
+
+    @media (max-width: 680px) {
+      .story-timeline {
+        max-height: none;
+      }
+
+      .desk-fold-summary {
+        font-size: 0.78rem;
+      }
+
+      .story-step > summary.story-step-top {
+        padding: 11px 12px;
+      }
+
+      .story-step-top strong {
+        font-size: 0.86rem;
+      }
+
+      .story-step-body {
+        padding: 0 12px 11px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -4831,24 +4943,29 @@
         </div>
       </div>
 
-      <div class="desk-panel" aria-label="桌边氛围与收藏小物">
-        <span class="desk-panel-title">桌边氛围</span>
-        <div class="desk-control" id="lampControls">
-          <span class="desk-control-label">桌灯</span>
-          <button class="pill active" type="button" data-lamp="warm_sun">暖阳</button>
-          <button class="pill" type="button" data-lamp="soft_rose">柔粉</button>
-          <button class="pill" type="button" data-lamp="dusk">暮色</button>
+      <details class="desk-fold">
+        <summary class="desk-fold-summary">
+          桌边氛围 · 桌灯 / 环境声 / 卡牌音效
+          <span class="desk-fold-hint">点击展开</span>
+        </summary>
+        <div class="desk-panel" aria-label="桌边氛围与收藏小物">
+          <div class="desk-control" id="lampControls">
+            <span class="desk-control-label">桌灯</span>
+            <button class="pill active" type="button" data-lamp="warm_sun">暖阳</button>
+            <button class="pill" type="button" data-lamp="soft_rose">柔粉</button>
+            <button class="pill" type="button" data-lamp="dusk">暮色</button>
+          </div>
+          <div class="desk-control" id="soundControls">
+            <span class="desk-control-label">环境</span>
+            <button class="pill active" type="button" data-sound="rain">雨声</button>
+            <button class="pill" type="button" data-sound="quiet">安静</button>
+            <button class="pill" type="button" data-sound="cafe">咖啡馆</button>
+          </div>
+          <button class="sound-toggle" id="soundToggleBtn" type="button">播放雨声</button>
+          <button class="sound-toggle is-playing" id="sfxToggleBtn" type="button" aria-pressed="true">卡牌音效：开</button>
+          <div class="prop-shelf" id="propShelf" aria-label="已解锁桌面小物"></div>
         </div>
-        <div class="desk-control" id="soundControls">
-          <span class="desk-control-label">环境</span>
-          <button class="pill active" type="button" data-sound="rain">雨声</button>
-          <button class="pill" type="button" data-sound="quiet">安静</button>
-          <button class="pill" type="button" data-sound="cafe">咖啡馆</button>
-        </div>
-        <button class="sound-toggle" id="soundToggleBtn" type="button">播放雨声</button>
-        <button class="sound-toggle is-playing" id="sfxToggleBtn" type="button" aria-pressed="true">卡牌音效：开</button>
-        <div class="prop-shelf" id="propShelf" aria-label="已解锁桌面小物"></div>
-      </div>
+      </details>
     </section>
 
     <section class="deck-shell" id="deckShell" aria-labelledby="deckTitle">
@@ -6153,7 +6270,7 @@
     }
 
     function buildLocalContinuousCard(card, index, question, previousRecord) {
-      const reversedFlag = Math.random() < 0.34;
+      const reversedFlag = Boolean(card.reversedFlag);
       const orientation = reversedFlag ? "逆位" : "正位";
       const position = getStoryNodeTitle(index);
       const meaning = getCardMeaning(card, reversedFlag);
@@ -6282,11 +6399,18 @@
         timeline.appendChild(empty);
       } else {
         continuousState.cards.forEach((record, index) => {
-          const step = document.createElement("article");
+          const step = document.createElement("details");
           step.className = "story-step";
           step.dataset.drawIndex = String(index + 1);
-          const top = document.createElement("div");
+          step.open =
+            typeof record.uiOpen === "boolean"
+              ? record.uiOpen
+              : index === continuousState.cards.length - 1;
+          const top = document.createElement("summary");
           top.className = "story-step-top";
+          top.addEventListener("click", () => {
+            record.uiOpen = !step.open;
+          });
           const number = document.createElement("span");
           number.className = "step-number";
           number.textContent = String(index + 1);
@@ -6295,6 +6419,8 @@
           const orientation = document.createElement("span");
           orientation.textContent = record.orientation;
           top.append(number, name, orientation);
+          const body = document.createElement("div");
+          body.className = "story-step-body";
           const interpretation = document.createElement("p");
           interpretation.textContent = record.interpretation;
           const hint = document.createElement("p");
@@ -6303,7 +6429,8 @@
           const connection = document.createElement("p");
           connection.className = "story-connection";
           connection.textContent = record.connection;
-          step.append(top, interpretation, hint, connection);
+          body.append(interpretation, hint, connection);
+          step.append(top, body);
           timeline.appendChild(step);
         });
       }
@@ -6438,6 +6565,7 @@
       if (!available.length) return;
       const deckIndex = available[Math.floor(Math.random() * available.length)];
       const card = deck[deckIndex];
+      card.reversedFlag = Math.random() < 0.34;
       const previous = continuousState.cards.at(-1) || null;
       const record = buildLocalContinuousCard(
         card,
